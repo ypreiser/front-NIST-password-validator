@@ -33,7 +33,7 @@ const PasswordValidator = () => {
         blocklist: blocklist.split(",").filter(Boolean),
         matchingSensitivity,
         trimWhitespace,
-        MaxEditDistance,
+        maxEditDistance: MaxEditDistance,
         errorLimit
       });
       setValidationResult(result);
