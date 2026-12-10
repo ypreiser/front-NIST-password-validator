@@ -1,46 +1,74 @@
 # NIST Password Validator Demo
 
-A React-based web application that demonstrates and visualizes the functionality of the [`nist-password-validator`](https://www.npmjs.com/package/nist-password-validator) package. This interactive tool helps developers understand and test password validation according to NIST guidelines.
+An interactive React app that demonstrates the
+[`nist-password-validator`](https://www.npmjs.com/package/nist-password-validator)
+package. Use it to try passwords against the
+[NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html#password)
+rules and to see how each validator option changes the result.
 
 ## Features
 
-- Real-time password validation
-- Visual feedback for password requirements
-- Interactive testing interface
-- Demonstrates all NIST password validation rules
-- Easy-to-use interface for testing the `nist-password-validator` package
+- Validation on submit (button or <kbd>Enter</kbd>)
+- Length checks (default minimum 15, maximum 100,000)
+- Breach check against [Have I Been Pwned](https://haveibeenpwned.com/Passwords)
+  using k-anonymity: only the first 5 characters of the password's SHA-1 hash
+  leave the browser
+- Context-specific blocklist with fuzzy matching; the user name is always
+  included
+- Every library option is adjustable from the UI
 
+## Getting started
 
-## Usage
+Requires Node.js 22 or later.
 
 ```bash
-# Start the development server
+npm install
 npm run dev
 ```
 
+## Scripts
 
-## Built With
+| Script                 | What it does                                 |
+| ---------------------- | -------------------------------------------- |
+| `npm run dev`          | Start the Vite dev server                    |
+| `npm run build`        | Type-check and build for production (`dist`) |
+| `npm run preview`      | Serve the production build locally           |
+| `npm test`             | Run the test suite (Vitest)                  |
+| `npm run lint`         | Lint with ESLint                             |
+| `npm run typecheck`    | Type-check with TypeScript                   |
+| `npm run format`       | Format with Prettier                         |
+| `npm run format:check` | Check formatting                             |
 
-- vite.js
-- nist-password-validator
+## Security
+
+The production build ships a strict Content-Security-Policy (see
+`vite.config.ts`). The only third-party origin the page can contact is
+`api.pwnedpasswords.com`. If you host the build behind a server, also send the
+CSP as an HTTP header so that `frame-ancestors` can be enforced, since that
+directive is ignored in a `<meta>` tag.
+
+## Built with
+
+- [React](https://react.dev/) and TypeScript
+- [Vite](https://vite.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [nist-password-validator](https://www.npmjs.com/package/nist-password-validator)
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome. Please make sure `npm run lint`, `npm run typecheck`,
+`npm test` and `npm run format:check` pass before opening a pull request.
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+MIT. See [LICENSE](LICENSE).
 
-## Related Links
+## Related links
 
 - [nist-password-validator on npm](https://www.npmjs.com/package/nist-password-validator)
-- [NIST Password Guidelines](https://pages.nist.gov/800-63-3/sp800-63b.html)
+- [nist-password-validator on GitHub](https://github.com/ypreiser/NIST-password-ts)
+- [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html)
 
 ## Author
 
 Yehoshua Preiser
-
----
-
-Feel free to report issues or suggest improvements!

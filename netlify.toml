@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 / Rolldown need Node >= 20.19; Vitest 5 and jsdom need >= 22.12.
+  NODE_VERSION = "22"
+
+# Headers a <meta> CSP cannot set. Browsers enforce every CSP they receive,
+# so this one only adds frame-ancestors; the main policy stays in vite.config.ts.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
