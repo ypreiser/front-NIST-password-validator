@@ -70,6 +70,21 @@ describe("App", () => {
     );
   });
 
+  it("rejects a minimum length of 0 without calling HIBP", async () => {
+    const { user, password, validate } = setup();
+    const minLength = screen.getByLabelText("Minimum Length");
+    await user.clear(minLength);
+    await user.type(minLength, "0");
+    await user.type(password, "x");
+    await user.click(validate);
+    const result = await status();
+    expect(result).toHaveTextContent("Password is invalid");
+    expect(result).toHaveTextContent(
+      "Minimum length must be a whole number of at least 1.",
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("applies the max edit distance option", async () => {
     const { user, password, validate } = setup();
     await user.type(

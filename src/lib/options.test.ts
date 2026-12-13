@@ -3,6 +3,7 @@ import {
   buildBlocklist,
   buildValidationOptions,
   DEFAULT_OPTIONS,
+  validateForm,
 } from "./options";
 
 describe("buildBlocklist", () => {
@@ -50,5 +51,44 @@ describe("buildValidationOptions", () => {
     expect(options.errorLimit).toBeUndefined();
     expect(options.matchingSensitivity).toBeUndefined();
     expect(options.maxEditDistance).toBeUndefined();
+  });
+});
+
+describe("validateForm", () => {
+  it("accepts the defaults and empty fields", () => {
+    expect(validateForm(DEFAULT_OPTIONS)).toEqual([]);
+    expect(
+      validateForm({
+        ...DEFAULT_OPTIONS,
+        minLength: "",
+        maxLength: "",
+        matchingSensitivity: "",
+        maxEditDistance: "",
+      }),
+    ).toEqual([]);
+  });
+
+  it.each(["0", "-3", "1.5"])("rejects a minimum length of %s", (value) => {
+    expect(validateForm({ ...DEFAULT_OPTIONS, minLength: value })).toEqual([
+      "Minimum length must be a whole number of at least 1.",
+    ]);
+  });
+
+  it("rejects out-of-range values in every numeric field", () => {
+    expect(
+      validateForm({
+        ...DEFAULT_OPTIONS,
+        maxLength: "0",
+        errorLimit: "0",
+        matchingSensitivity: "1.5",
+        maxEditDistance: "-1",
+      }),
+    ).toHaveLength(4);
+  });
+
+  it("accepts a max edit distance of 0", () => {
+    expect(validateForm({ ...DEFAULT_OPTIONS, maxEditDistance: "0" })).toEqual(
+      [],
+    );
   });
 });

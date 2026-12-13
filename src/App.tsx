@@ -10,6 +10,7 @@ import GuidelinesSection from "./components/GuidelinesSection";
 import {
   buildValidationOptions,
   DEFAULT_OPTIONS,
+  validateForm,
   type OptionsForm,
 } from "./lib/options";
 
@@ -47,6 +48,13 @@ export default function App() {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const id = ++runIdRef.current;
+    // Reject invalid option values up front, without a HIBP request.
+    const formErrors = validateForm(options);
+    if (formErrors.length > 0) {
+      setResult({ isValid: false, errors: formErrors });
+      setIsValidating(false);
+      return;
+    }
     setIsValidating(true);
     let next: ValidationResult;
     try {
