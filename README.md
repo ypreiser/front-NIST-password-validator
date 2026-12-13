@@ -41,11 +41,17 @@ npm run dev
 
 ## Security
 
-The production build ships a strict Content-Security-Policy (see
-`vite.config.ts`). The only third-party origin the page can contact is
-`api.pwnedpasswords.com`. If you host the build behind a server, also send the
-CSP as an HTTP header so that `frame-ancestors` can be enforced, since that
-directive is ignored in a `<meta>` tag.
+The production build ships a strict Content-Security-Policy as a `<meta>` tag
+(see `vite.config.ts`). The only third-party origin the page can contact is
+`api.pwnedpasswords.com`.
+
+`netlify.toml` adds the headers a `<meta>` tag cannot set:
+`Content-Security-Policy: frame-ancestors 'none'` (blocks framing),
+`X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`. If you
+host the build elsewhere, send the same headers from that server.
+
+Dependencies and GitHub Actions are kept up to date by Dependabot
+(`.github/dependabot.yml`), and Actions are pinned to commit SHAs.
 
 ## Built with
 
