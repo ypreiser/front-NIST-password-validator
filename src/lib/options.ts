@@ -30,6 +30,64 @@ export const DEFAULT_OPTIONS: OptionsForm = {
 const toNumber = (value: string): number | undefined =>
   value.trim() === "" ? undefined : Number(value);
 
+type NumericRule = {
+  field: keyof OptionsForm;
+  label: string;
+  isValid: (value: number) => boolean;
+  requirement: string;
+};
+
+const NUMERIC_RULES: NumericRule[] = [
+  {
+    field: "minLength",
+    label: "Minimum length",
+    isValid: (n) => Number.isInteger(n) && n >= 1,
+    requirement: "a whole number of at least 1",
+  },
+  {
+    field: "maxLength",
+    label: "Maximum length",
+    isValid: (n) => Number.isInteger(n) && n >= 1,
+    requirement: "a whole number of at least 1",
+  },
+  {
+    field: "errorLimit",
+    label: "Error limit",
+    isValid: (n) => Number.isInteger(n) && n >= 1,
+    requirement: "a whole number of at least 1",
+  },
+  {
+    field: "matchingSensitivity",
+    label: "Matching sensitivity",
+    isValid: (n) => n >= 0 && n <= 1,
+    requirement: "a number between 0 and 1",
+  },
+  {
+    field: "maxEditDistance",
+    label: "Max edit distance",
+    isValid: (n) => Number.isInteger(n) && n >= 0,
+    requirement: "a whole number of at least 0",
+  },
+];
+
+/**
+ * Checks the numeric fields before they reach the library. The form uses
+ * `noValidate`, so the inputs' `min`/`max` attributes are not enforced, and the
+ * library treats some invalid values (such as a minimum length of 0) as
+ * "not set" or applies them silently. Empty fields are fine: they mean the
+ * library default.
+ */
+export function validateForm(form: OptionsForm): string[] {
+  const errors: string[] = [];
+  for (const { field, label, isValid, requirement } of NUMERIC_RULES) {
+    const value = toNumber(String(form[field]));
+    if (value !== undefined && !(Number.isFinite(value) && isValid(value))) {
+      errors.push(`${label} must be ${requirement}.`);
+    }
+  }
+  return errors;
+}
+
 /**
  * Builds the blocklist for a validation run. The current user name is always
  * included, so it is checked on the very first validation and a changed user
